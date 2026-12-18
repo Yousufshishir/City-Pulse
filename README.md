@@ -1,75 +1,112 @@
 # CityPulse Driver App
 
-The driver app of CityPulse, a smart parking and traffic management platform. A driver finds a nearby parking lot on the map, books a slot, checks in when they arrive, extends or cancels if needed, pays, and manages their profile and devices.
+**Smart Parking & Traffic Management for Drivers (Flutter, Android & iOS)**
 
+---
 
-## How it works
+## Overview
 
-### 1. Account
+**CityPulse Driver App** is a Flutter mobile app that helps drivers in the city find, book, and manage parking. A driver can see nearby parking lots with live slot availability on a map, book a slot for a chosen time, check in when they arrive, extend or cancel a booking, pay, and manage their profile and signed-in devices.
 
-- **Sign up** creates a driver account with name, email, phone (Bangladeshi mobile number), optional date of birth, national ID, and driving licence. The password needs at least 8 characters with an uppercase letter and a digit.
-- **Sign in** with email and password. The app loads the profile from the server and keeps the session. The access token is refreshed automatically. Refresh tokens are rotated by the backend, so the app refreshes only once at a time.
-- **Sessions expire** if the login is revoked on another device or the password changes. The app then sends you to the sign-in screen with a message.
+Download the latest Android build from the [Releases page](https://github.com/rahad-dll/499/releases/latest).
 
-### 2. Finding parking (Home tab)
+---
 
-1. The map opens on your location. Each parking lot is a pin that shows its hourly price and free slots. The best pick is highlighted.
-2. Type in the search bar. Parking lots are searched instantly on the device. Place names (for example "North South University") come from Google Places, with Photon as a free fallback. Recent searches are saved.
-3. Use the filter chips: **Nearest**, the radius (**1, 2, 5 or 10 km**), **Free now**, **Saved**, and features such as CCTV, guard, and EV charging. Use **Search this area** to search where the map is looking.
-4. Tap a pin to open the lot sheet. It shows the rate, available slots, live slot status (free, booked, occupied), amenities, and buttons for **Save**, **Street View**, **Copy location**, **Navigate** and **Book Now**.
-5. The **layers** button switches the map between default, satellite, hybrid and terrain. Satellite can be turned on with one tap, including during navigation.
+## App Screenshots
 
-### 3. Navigating to the lot
+| Create Account | Sign In | Map Home | Search Suggestions |
+| :---: | :---: | :---: | :---: |
+| ![Create Account](docs/images/create-account.jpg) | ![Sign In](docs/images/sign-in.jpg) | ![Map Home](docs/images/map-home.jpg) | ![Search Suggestions](docs/images/search-suggestions.jpg) |
 
-- **Navigate** shows the route with Google Routes (traffic-aware). If Google is unavailable, OSRM is used.
-- In navigation mode, the app shows the next turn, the remaining distance and ETA, and speaks the directions.
-- If you leave the route, the app recalculates it automatically.
-- When you arrive, an arrival card appears.
+| Search Results on Map | Book Sheet | Booking Confirmed | My Bookings |
+| :---: | :---: | :---: | :---: |
+| ![Search Results on Map](docs/images/search-results-map.jpg) | ![Book Sheet](docs/images/book-sheet.jpg) | ![Booking Confirmed](docs/images/booking-confirmed.jpg) | ![My Bookings](docs/images/my-bookings.jpg) |
 
-### 4. Booking a slot
+| Booking Details | Profile |
+| :---: | :---: |
+| ![Booking Details](docs/images/booking-details.jpg) | ![Profile](docs/images/profile.jpg) |
 
-1. Tap **Book Now** on a lot.
-2. Choose the **duration** (1, 2, 3, 4, 6 or 8 hours).
-3. Choose the **time**. The default is now and can be changed.
-4. Optionally enter the **vehicle plate**.
-5. Choose a **slot**: *Auto* picks the best free slot, or pick a specific one such as A01. The app shows how many slots are free for that time.
-6. Check the rate and total in ৳ (BDT), then tap **Confirm Booking**. A "Booking Confirmed!" card appears.
+---
 
-The booking then appears in the **Bookings** tab and on the map as a banner ("Started · check in before …") until it is finished.
+## How the App Works
 
-### 5. Check-in, extend, and check-out
+### 1. Sign Up, Sign In & Sessions
+- **Create Account:** Sign up with your full name, email, Bangladeshi mobile number, and optional date of birth, national ID, and driving licence. Every driver account is a driver account; the app is driver-only.
+- **Sign In:** Use your email and password. The app loads your profile from the server and refreshes the session automatically in the background.
+- **Session Safety:** If you sign out on another device, or your session is revoked, the app sends you back to Sign In with a message.
 
-- **Check in** from the booking details screen when you arrive. The app checks your GPS location against the lot. If the slot has a QR code, the backend asks for it too (the in-app camera scanner is not built yet).
-- **Extend** adds more hours to a booking that is still running. If the extension has to be paid, a balance is shown.
-- **Check out** ends the booking. If you stay longer than booked, the extra time (overstay) is charged.
-- **Cancel** a booking that has not started. The refund is applied by the backend.
-- A booking that is never checked in is marked **no-show** by the backend.
+### 2. Finding Parking (Map Home)
+- **Live Map:** The map shows parking lots as price pins. Each pin shows the hourly rate and free slots, and the best pick is highlighted.
+- **Search:** Search for a parking lot by name, or search a place such as a university or road. Recent searches are saved for quick access.
+- **Filters & Sort:** Sort by Nearest, pick a radius (1, 2, 5, or 10 km), show only **Free now** lots, or narrow down by features such as CCTV, guard, and EV charging. **Search this area** searches the part of the map you are looking at.
+- **Map Layers:** Switch between default, satellite, hybrid, and terrain views. A one-tap satellite toggle also works while you navigate.
 
-### 6. Payment
+### 3. Lot Details & Navigation
+- **Lot Sheet:** Tap a pin to see the hourly rate, live slots (free, booked, occupied), amenities, and occupancy.
+- **Actions:** Save a lot, open Street View, copy the location, navigate, or go straight to **Book Now**.
+- **Turn-by-Turn Guidance:** Navigation shows the next turn, the remaining distance, and the ETA. It speaks the directions aloud and recalculates the route automatically if you leave it.
+- **Arrival:** When you reach the lot, an arrival card appears.
 
-- Pay from the booking details screen with **Pay ৳… now**, or choose a method in the **Pay for booking** sheet: **bKash**, **Nagad**, **Card**, or **Cash at the parking** (pay when you leave, the booking stays pending until it is collected).
-- The online methods use a test gateway in this version. No real money is taken.
-- **Payment history** lists every payment.
+### 4. Booking a Slot
+- **Choose Duration & Time:** Pick a duration from 1 to 8 hours and a start time. The default is now, and you can change it.
+- **Choose a Slot:** Pick **Auto** to let the app choose the best free slot, or pick a specific slot such as A01. The app shows how many slots are free for that time.
+- **Vehicle Plate:** Enter your vehicle plate number (optional).
+- **Confirm:** Check the rate and total in ৳ (BDT), tap **Confirm Booking**, and a "Booking Confirmed!" card appears with the hours booked and the distance to the lot.
+- **Active Booking Banner:** While a booking is running, a banner on the map shows the lot and the check-in deadline.
 
-### 7. My Bookings (Bookings tab)
+### 5. Check-In, Extend, Check-Out & Cancel
+- **Check In:** When you arrive, check in from Booking Details. The app verifies your GPS location against the lot.
+- **Extend:** Add more hours to a running booking. If the extra time needs payment, the balance is shown.
+- **Check Out:** End your booking. Staying longer than booked is recorded as overstay and charged.
+- **Cancel:** Cancel a booking that has not started. The refund is handled by the server.
+- **No-Show:** A booking that is never checked in is marked as no-show by the server.
 
-- Filter by **All**, **Upcoming**, **Completed** or **Cancelled**.
-- Each booking card shows the lot, date, time, duration, and status (**Pending**, **Confirmed**, **Active**, **Completed**, **Cancelled**, **No-show**).
-- Open a booking for details: the timeline (created, scheduled, ends at), slot, vehicle plate, payment, and the actions available for that status.
-- Old bookings can be deleted from your list. This is a soft delete, so the record stays on the server.
+### 6. Payments
+- **Pay Now or Later:** Pay from Booking Details with **Pay now**, or choose a method: **bKash**, **Nagad**, **Card**, or **Cash at the parking**.
+- **Cash at the Parking:** Pay when you leave. The booking stays pending until the cash is collected.
+- **Demo Gateway:** Online payments use a test gateway in this version. No real money is taken.
+- **Payment History:** See every payment you have made.
 
-### 8. Profile (Profile tab)
+### 7. My Bookings
+- **Filters:** View bookings as All, Upcoming, Completed, or Cancelled.
+- **Booking Cards:** Each card shows the lot, date, time, duration, and status (Pending, Confirmed, Active, Completed, Cancelled, or No-show).
+- **Booking Details:** Open a booking to see its timeline (created, scheduled, and end time), slot, vehicle plate, payment status, and the actions available for its status.
+- **Delete from List:** Remove an old booking from your list. The record stays on the server.
 
-- See your name, email, phone, role, and driver details.
-- **Edit profile** changes your personal information.
-- **Change password** requires your current password.
-- **Active devices** lists the sessions signed in with your account. You can revoke another device. Revoking the current phone signs the app out.
-- **Dark mode** and other settings are in the Settings screen.
-- **Logout** clears your session, recent searches, and deleted-booking state on this phone.
+### 8. Profile & Account Settings
+- **Personal Information:** See your name, email, phone, role, and driver details (driving licence, licence type, vehicle classes).
+- **Edit Profile:** Update your personal information.
+- **Change Password:** Change your password with your current password.
+- **Active Devices:** See every device signed in to your account and sign out the ones you do not recognise.
+- **Dark Mode:** Switch between light and dark theme in Settings.
+- **Logout:** Clears your session and your recent searches on this phone.
 
-## Known limits
+### 9. Reliability
+- **Auto Refresh:** The app refreshes your session in the background. Failed requests are retried for safe read operations.
+- **Clear Messages:** If the internet is down or the server is slow, the app shows a clear message instead of a blank screen.
 
-- **Online payment** shows "Payments are not configured" until the backend has `PAYMENT_WEBHOOK_SECRET` set.
-- **Extra balance** after an extension or overstay cannot be paid yet in the app (the backend returns 409).
-- **Not yet available:** phone OTP sign-in, account deletion, QR scanning from the camera (planned), background navigation.
-- **Tokens** are stored in regular local storage. Secure storage is planned.
+---
+
+## Tech Stack
+
+- **Platform:** Flutter (Dart), Android and iOS
+- **UI:** Material Design, Google Fonts, custom light and dark themes
+- **State & Storage:** Provider, SharedPreferences
+- **Maps & Location:** Google Maps SDK, Geolocator, Google Places (New), Google Routes API, with Photon and OSRM as free fallbacks
+- **Voice Guidance:** flutter_tts, wakelock_plus (keeps the screen on while navigating)
+- **Backend:** NestJS REST API with Swagger docs, hosted on Render
+
+---
+
+## Known Limits
+
+- **Online payment** shows "Payments are not configured" until the server has its payment secret set.
+- **Extra balance** after an extension or overstay cannot be paid in the app yet.
+- **Not yet available:** phone OTP sign-in, account deletion, QR code scanning from the camera, and background navigation.
+
+---
+
+## Developer
+
+- **Project:** CityPulse, CSE499B capstone project, North South University
+- **Role:** Driver mobile app (Flutter)
