@@ -2,7 +2,6 @@
 
 The driver app of CityPulse, a smart parking and traffic management platform. A driver finds a nearby parking lot on the map, books a slot, checks in when they arrive, extends or cancels if needed, pays, and manages their profile and devices.
 
-Download the latest Android build from the [Releases page](https://github.com/rahad-dll/499/releases/latest).
 
 ## How it works
 
