@@ -4,20 +4,6 @@ The driver app of CityPulse, a smart parking and traffic management platform. A 
 
 Download the latest Android build from the [Releases page](https://github.com/rahad-dll/499/releases/latest).
 
-## Screenshots
-
-| Create account | Sign in | Map home |
-|---|---|---|
-| ![Create account](screenshots/01-create-account.jpg) | ![Sign in](screenshots/02-sign-in.jpg) | ![Map home](screenshots/03-map-home.jpg) |
-
-| Search suggestions | Search results | Book sheet |
-|---|---|---|
-| ![Search suggestions](screenshots/04-search-suggestions.jpg) | ![Search results](screenshots/05-search-results-map.jpg) | ![Book sheet](screenshots/06-book-sheet.jpg) |
-
-| Booking confirmed | My bookings | Booking details | Profile |
-|---|---|---|---|
-| ![Booking confirmed](screenshots/07-booking-confirmed.jpg) | ![My bookings](screenshots/08-my-bookings.jpg) | ![Booking details](screenshots/09-booking-details.jpg) | ![Profile](screenshots/10-profile.jpg) |
-
 ## How it works
 
 ### 1. Account
@@ -114,7 +100,6 @@ applications/mobile/
 │   ├── widgets/              # map filters, layers, lot sheet, payment sheet, banners
 │   ├── theme/                # colours, theme, map style
 │   └── utils/                # formatting, geo maths, markers
-├── screenshots/              # images used in this README
 └── pubspec.yaml
 ```
 
